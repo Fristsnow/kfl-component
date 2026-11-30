@@ -1,0 +1,112 @@
+{
+  "id": "navigation",
+  "label": "导航与布局",
+  "content": {
+    "type": "grid",
+    "minWidth": 235,
+    "gap": 16,
+    "children": [
+      {
+        "type": "card",
+        "title": "面包屑",
+        "children": {
+          "type": "breadcrumb",
+          "items": [
+            {
+              "label": "测试项目",
+              "href": "/components"
+            },
+            {
+              "label": "组件展台"
+            }
+          ]
+        }
+      },
+      {
+        "type": "card",
+        "title": "步骤导航",
+        "children": {
+          "type": "steps",
+          "items": [
+            {
+              "label": "提交",
+              "description": "填写配置"
+            },
+            {
+              "label": "验收",
+              "description": "确认结果"
+            },
+            {
+              "label": "发布",
+              "disabled": true
+            }
+          ],
+          "action": "recordControl",
+          "vertical": true
+        }
+      },
+      {
+        "type": "card",
+        "title": "时间线",
+        "children": {
+          "type": "timeline",
+          "items": [
+            {
+              "title": "创建任务",
+              "time": "09:10",
+              "tone": "info",
+              "content": "获取任务配置。"
+            },
+            {
+              "title": "完成验收",
+              "time": "15:30",
+              "tone": "success",
+              "content": {
+                "type": "typography",
+                "text": "已通过检查。"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "card",
+        "title": "折叠面板",
+        "children": {
+          "type": "collapse",
+          "accordion": true,
+          "defaultOpen": [
+            "overview"
+          ],
+          "changeAction": "recordControl",
+          "items": [
+            {
+              "id": "overview",
+              "label": "概览摘要",
+              "content": "折叠面板支持 JSON 内容与插槽。"
+            },
+            {
+              "id": "details",
+              "label": "更多详情",
+              "content": {
+                "type": "slot",
+                "name": "catalogDetail",
+                "fallback": "没有设置插槽。"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "card",
+        "title": "独立分页",
+        "children": {
+          "type": "pagination",
+          "total": 42,
+          "pageSize": 10,
+          "changeAction": "recordControl"
+        }
+      }
+    ]
+  }
+}

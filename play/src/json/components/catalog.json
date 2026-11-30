@@ -1,0 +1,17 @@
+{
+  "id": "catalog",
+  "label": "组件展台",
+  "intro": {
+    "type": "alert",
+    "key": "intro",
+    "title": "这些组件由 JSON 渲染",
+    "children": "切换分类后可以体验不同控件。",
+    "tone": "info"
+  },
+  "status": {
+    "type": "text",
+    "key": "control-status",
+    "text": "尚未操作",
+    "bind": "controlStatus"
+  }
+}

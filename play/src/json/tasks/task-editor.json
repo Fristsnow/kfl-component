@@ -1,0 +1,32 @@
+{
+  "type": "overlay",
+  "title": "新增任务",
+  "titleFrom": "drawerTitle",
+  "variant": "drawer",
+  "openFrom": "drawerOpen",
+  "changeAction": "setDrawerOpen",
+  "children": {
+    "type": "form",
+    "fields": [
+      {
+        "name": "title",
+        "label": "任务名称",
+        "required": true
+      },
+      {
+        "name": "owner",
+        "label": "负责人",
+        "required": true
+      },
+      {
+        "name": "done",
+        "label": "标记为已完成",
+        "type": "checkbox"
+      }
+    ],
+    "valuesFrom": "values",
+    "changeAction": "setValues",
+    "submitAction": "saveTask",
+    "submitText": "保存任务"
+  }
+}
