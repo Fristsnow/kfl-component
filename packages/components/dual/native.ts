@@ -1,11 +1,13 @@
 import type { SchemaAppearance, SchemaContent } from './schema'
+import { renderAdvanced } from './advanced'
+import type { AdvancedNode } from './advanced'
 
 type Tone = 'neutral' | 'info' | 'success' | 'warning' | 'danger'
 type Option = { value: string; label: string; disabled?: boolean }
 
 interface Node<T extends string> { type: T; key?: string; anchorId?: string; appearance?: SchemaAppearance; propsFrom?: Readonly<Record<string, string>> }
 
-export type NativeNode =
+export type NativeNode = AdvancedNode
   | (Node<'typography'> & { text: string; as?: 'p' | 'h2' | 'h3' | 'strong' | 'small' | 'code'; tone?: Tone })
   | (Node<'link'> & { href: string; label: string; newTab?: boolean; underline?: boolean })
   | (Node<'divider'> & { label?: string; align?: 'start' | 'center' | 'end' })
@@ -307,5 +309,6 @@ export function renderNative<N>(node: NativeNode, runtime: Runtime<N>): N {
         el('input', { type: 'range', min, max, value, step: node.step && node.step > 0 ? node.step : 1, disabled: node.disabled,
           onInput: (event: Event) => change(node.changeAction, (event.currentTarget as HTMLInputElement).valueAsNumber, node.value !== undefined) }))
     }
+    default: return renderAdvanced(node, runtime)
   }
 }
