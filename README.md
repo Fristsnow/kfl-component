@@ -62,3 +62,8 @@ app.mount('#app')
 ## 许可证
 
 [MIT](LICENSE)
+## Vue 与 React 组件
+
+新增 Table 表格、Form 表单、Overlay 弹窗与抽屉、Image 图片、AsyncButton 异步按钮、Waterfall 瀑布流和 Tabs 选项卡。Vue 3.5+ 从 `kfl-ui/vue` 导入，React 18/19 从 `kfl-ui/react` 导入，两端均引入 `kfl-ui/styles.css`。
+
+组件源码位于 [packages/components/dual](packages/components/dual)。运行 `pnpm build:components` 生成组件包，运行 `pnpm devC` 启动文档站。安装方式、API 和双端示例请参阅 [Vue 与 React 组件文档](docs/components/dual/index.md)。

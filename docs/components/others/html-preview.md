@@ -139,3 +139,17 @@ const code = ref(`
 | 事件名 | 说明 | 回调参数 |
 | --- | --- | --- |
 | load | iframe 加载完成时触发 | event: Event |
+
+<!-- Schema component example -->
+## Schema 配置示例
+
+```json
+{
+  "type": "htmlPreview",
+  "title": "标题预览",
+  "html": "<h1>项目说明</h1>",
+  "height": 120
+}
+```
+
+ [完整 Schema 字段](../dual/schema-components/html-preview)。

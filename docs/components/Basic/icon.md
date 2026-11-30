@@ -91,3 +91,17 @@ interface IconProps {
   </kfl-button>
 </template>
 ```
+
+<!-- Schema component example -->
+## Schema 配置示例
+
+```json
+{
+  "type": "icon",
+  "name": "check",
+  "label": "完成",
+  "size": 24
+}
+```
+
+ [完整 Schema 字段](../dual/schema-components/icon)。
