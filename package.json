@@ -9,6 +9,7 @@
     ".": {
       "import": {
         "types": "./dist/vue.d.mts",
+        "browser": "./src/vue.browser.mjs",
         "default": "./dist/vue.mjs"
       },
       "require": {
@@ -19,6 +20,7 @@
     "./vue": {
       "import": {
         "types": "./dist/vue.d.mts",
+        "browser": "./src/vue.browser.mjs",
         "default": "./dist/vue.mjs"
       },
       "require": {
@@ -29,6 +31,7 @@
     "./react": {
       "import": {
         "types": "./dist/react.d.mts",
+        "browser": "./src/react.browser.mjs",
         "default": "./dist/react.mjs"
       },
       "require": {
@@ -37,12 +40,34 @@
       }
     },
     "./styles.css": "./src/styles.css",
-    "./styles.scss": "./src/styles.scss"
+    "./styles.scss": "./src/styles.scss",
+    "./vue/unstyled": {
+      "import": {
+        "types": "./dist/vue.d.mts",
+        "default": "./dist/vue.mjs"
+      },
+      "require": {
+        "types": "./dist/vue.d.ts",
+        "default": "./dist/vue.js"
+      }
+    },
+    "./react/unstyled": {
+      "import": {
+        "types": "./dist/react.d.mts",
+        "default": "./dist/react.mjs"
+      },
+      "require": {
+        "types": "./dist/react.d.ts",
+        "default": "./dist/react.js"
+      }
+    }
   },
   "files": [
     "dist",
     "src/styles.css",
-    "src/styles.scss"
+    "src/styles.scss",
+    "src/vue.browser.mjs",
+    "src/react.browser.mjs"
   ],
   "scripts": {
     "dev": "pnpm -C play dev",
