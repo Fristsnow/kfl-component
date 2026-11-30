@@ -99,13 +99,7 @@
         "selectable": true,
         "selectionAction": "setSelection",
         "scrollWidth": 740,
-        "appearance": {
-          "style": {
-            "--kfl-theme-primary": "#365b94"
-          },
-          "scope": "workspace-table",
-          "className": "workspace-table"
-        }
+        "className": "workspace-table"
       },
       {
         "bind": "selection",

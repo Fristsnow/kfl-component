@@ -110,7 +110,8 @@ const actions: SchemaActions = {
 <style scoped>
 .component-play { max-width: 56rem; margin: 2rem auto; padding-inline: 1rem; }
 .component-play h1 { margin: 0 0 1.25rem; font-size: clamp(1.5rem, 4vw, 2.25rem); }
-.component-play :deep([data-kfl-scope="workspace-table"] [data-kfl-part="table-header"] th) {
+.component-play :deep(.workspace-table) { --kfl-theme-primary: #365b94; }
+.component-play :deep(.workspace-table [data-kfl-part="table-header"] th) {
   background: #e7eef9;
   color: #18365b;
 }
