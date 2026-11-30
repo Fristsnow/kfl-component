@@ -28,7 +28,7 @@ openFrom 读取 data。关闭时 changeAction 收到 value 为 false。
 | 字段 | 必填 | 类型 |
 | --- | --- | --- |
 | `key` | 否 | `string` |
-| `appearance` | 否 | `SchemaAppearance` |
+| `className` | 否 | `string` |
 | `title` | 是 | `string` |
 | `titleFrom` | 否 | `string` |
 | `variant` | 否 | `"dialog" \| "drawer"` |

@@ -111,4 +111,4 @@ return <Schema config={config} data={data} actions={actions} slots={slots} />
 查看 [配置组件](./config-components) 获取基础布局、展示反馈、导航、输入控件和树形选择的配置字段。测试项目的「组件展台」包含可直接操作的 JSON 示例。
 
 
-每个节点都可以通过 `appearance` 配置自己的作用域、CSS 类和样式变量。见 [样式作用域](./schema-styles)。
+每个节点可通过 `className` 声明语义类名，样式规则和主题变量写在外部 CSS 或 Sass 中。见 [样式作用域](./schema-styles)。

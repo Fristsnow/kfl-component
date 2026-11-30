@@ -31,7 +31,7 @@ submitAction 收到 value 字段中的表单数据。valuesFrom 可让应用控�
 | 字段 | 必填 | 类型 |
 | --- | --- | --- |
 | `key` | 否 | `string` |
-| `appearance` | 否 | `SchemaAppearance` |
+| `className` | 否 | `string` |
 | `fields` | 是 | `readonly FormField[]` |
 | `values` | 否 | `FormValues` |
 | `valuesFrom` | 否 | `string` |

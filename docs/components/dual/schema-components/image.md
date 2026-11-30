@@ -22,7 +22,7 @@
 | 字段 | 必填 | 类型 |
 | --- | --- | --- |
 | `key` | 否 | `string` |
-| `appearance` | 否 | `SchemaAppearance` |
+| `className` | 否 | `string` |
 | `src` | 是 | `string` |
 | `alt` | 是 | `string` |
 | `fallbackSrc` | 否 | `string` |

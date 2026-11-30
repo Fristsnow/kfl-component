@@ -19,13 +19,11 @@ pnpm pack
 ```ts
 // Vue 项目
 import { Table, Tabs } from 'kfl-ui/vue'
-import 'kfl-ui/styles.css'
 ```
 
 ```tsx
 // React 项目
 import { Table, Tabs } from 'kfl-ui/react'
-import 'kfl-ui/styles.css'
 ```
 
 ## 组件
@@ -44,7 +42,7 @@ import 'kfl-ui/styles.css'
 - [Transition 过渡](./transition)
 - [组件覆盖清单](./coverage)
 
-默认直接引入 `kfl-ui/styles.css`。需要定制时，在项目的 Sass 入口加载 `styles.scss` 并传入主题变量。
+Vite 等识别浏览器导出条件的构建器会随组件自动加载默认样式。若构建器走服务端入口，可在客户端入口显式引入 `kfl-ui/styles.css`。需要自行编译 Sass 主题时，组件从 `kfl-ui/vue/unstyled` 或 `kfl-ui/react/unstyled` 导入，再在 Sass 入口配置主题变量。
 
 ```scss
 @use 'kfl-ui/styles.scss' with (

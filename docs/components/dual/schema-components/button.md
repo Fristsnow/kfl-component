@@ -19,7 +19,7 @@
 | 字段 | 必填 | 类型 |
 | --- | --- | --- |
 | `key` | 否 | `string` |
-| `appearance` | 否 | `SchemaAppearance` |
+| `className` | 否 | `string` |
 | `label` | 是 | `string` |
 | `action` | 是 | `string` |
 | `disabled` | 否 | `boolean` |

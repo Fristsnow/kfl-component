@@ -22,10 +22,10 @@
 
 | 字段 | 必填 | 类型 |
 | --- | --- | --- |
-| `key` | 否 | `string` |
 | `anchorId` | 否 | `string` |
-| `appearance` | 否 | `SchemaAppearance` |
 | `propsFrom` | 否 | `Readonly&lt;Record&lt;string, string&gt;&gt;` |
+| `key` | 否 | `string` |
+| `className` | 否 | `string` |
 | `text` | 是 | `string` |
 | `opacity` | 否 | `number` |
 | `children` | 是 | `SchemaContent` |

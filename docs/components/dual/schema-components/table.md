@@ -43,7 +43,7 @@
 | 字段 | 必填 | 类型 |
 | --- | --- | --- |
 | `key` | 否 | `string` |
-| `appearance` | 否 | `SchemaAppearance` |
+| `className` | 否 | `string` |
 | `rows` | 否 | `readonly Record&lt;string, unknown&gt;[]` |
 | `rowsFrom` | 否 | `string` |
 | `columns` | 是 | `readonly TableColumn&lt;Record&lt;string, unknown&gt;&gt;[]` |

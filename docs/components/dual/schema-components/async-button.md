@@ -22,7 +22,7 @@ action 返回 Promise，执行期间禁用按钮。失败时可用 errorAction �
 | 字段 | 必填 | 类型 |
 | --- | --- | --- |
 | `key` | 否 | `string` |
-| `appearance` | 否 | `SchemaAppearance` |
+| `className` | 否 | `string` |
 | `action` | 是 | `string` |
 | `errorAction` | 否 | `string` |
 | `label` | 是 | `string` |

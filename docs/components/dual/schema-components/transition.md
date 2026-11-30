@@ -21,7 +21,7 @@
 | 字段 | 必填 | 类型 |
 | --- | --- | --- |
 | `key` | 否 | `string` |
-| `appearance` | 否 | `SchemaAppearance` |
+| `className` | 否 | `string` |
 | `effect` | 否 | `"collapse" \| "fade" \| "slide"` |
 | `duration` | 否 | `number` |
 | `show` | 否 | `boolean` |

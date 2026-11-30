@@ -19,10 +19,10 @@ HTML 在禁止执行脚本的 iframe 沙箱中渲染，iframe 内样式由 html 
 
 | 字段 | 必填 | 类型 |
 | --- | --- | --- |
-| `key` | 否 | `string` |
 | `anchorId` | 否 | `string` |
-| `appearance` | 否 | `SchemaAppearance` |
 | `propsFrom` | 否 | `Readonly&lt;Record&lt;string, string&gt;&gt;` |
+| `key` | 否 | `string` |
+| `className` | 否 | `string` |
 | `title` | 是 | `string` |
 | `html` | 是 | `string` |
 | `height` | 否 | `number` |

@@ -24,7 +24,7 @@
 | 字段 | 必填 | 类型 |
 | --- | --- | --- |
 | `key` | 否 | `string` |
-| `appearance` | 否 | `SchemaAppearance` |
+| `className` | 否 | `string` |
 | `minColumnWidth` | 否 | `number` |
 | `gap` | 否 | `number` |
 | `children` | 否 | `SchemaContent` |

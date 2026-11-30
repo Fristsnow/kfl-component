@@ -28,12 +28,12 @@
 
 | 字段 | 必填 | 类型 |
 | --- | --- | --- |
-| `key` | 否 | `string` |
 | `anchorId` | 否 | `string` |
-| `appearance` | 否 | `SchemaAppearance` |
 | `propsFrom` | 否 | `Readonly&lt;Record&lt;string, string&gt;&gt;` |
+| `key` | 否 | `string` |
+| `className` | 否 | `string` |
 | `label` | 是 | `string` |
-| `items` | 是 | `readonly Omit&lt;Item, "children"&gt;[]` |
+| `items` | 是 | `readonly Omit&lt;TreeItem, "children"&gt;[]` |
 | `action` | 是 | `string` |
 
 [查看样式作用域](../schema-styles) · [返回配置组件](../config-components)

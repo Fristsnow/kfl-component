@@ -39,10 +39,10 @@
 
 | 字段 | 必填 | 类型 |
 | --- | --- | --- |
-| `key` | 否 | `string` |
 | `anchorId` | 否 | `string` |
-| `appearance` | 否 | `SchemaAppearance` |
 | `propsFrom` | 否 | `Readonly&lt;Record&lt;string, string&gt;&gt;` |
+| `key` | 否 | `string` |
+| `className` | 否 | `string` |
 | `label` | 是 | `string` |
 | `items` | 是 | `readonly { id: string; label: string; content: SchemaContent; }[]` |
 | `index` | 否 | `number` |

@@ -33,7 +33,7 @@
 | 字段 | 必填 | 类型 |
 | --- | --- | --- |
 | `key` | 否 | `string` |
-| `appearance` | 否 | `SchemaAppearance` |
+| `className` | 否 | `string` |
 | `items` | 是 | `readonly { id: string; label: string; disabled?: boolean; content?: SchemaContent; }[]` |
 | `activeIdFrom` | 否 | `string` |
 | `defaultActiveId` | 否 | `string` |

@@ -29,7 +29,7 @@
 | 字段 | 必填 | 类型 |
 | --- | --- | --- |
 | `key` | 否 | `string` |
-| `appearance` | 否 | `SchemaAppearance` |
+| `className` | 否 | `string` |
 | `children` | 是 | `readonly SchemaNode[]` |
 | `layout` | 否 | `"stack" \| "inline"` |
 
