@@ -170,6 +170,67 @@
             }
           ]
         }
+      },
+      {
+        "type": "card",
+        "title": "Space 间距",
+        "children": {
+          "type": "space",
+          "gap": 12,
+          "children": [
+            {
+              "type": "tag",
+              "label": "待处理"
+            },
+            {
+              "type": "tag",
+              "label": "已确认"
+            }
+          ]
+        }
+      },
+      {
+        "type": "card",
+        "title": "ButtonGroup 按钮组",
+        "children": {
+          "type": "buttonGroup",
+          "label": "任务操作",
+          "children": [
+            {
+              "type": "button",
+              "label": "刷新",
+              "action": "recordControl"
+            },
+            {
+              "type": "button",
+              "label": "导出",
+              "action": "recordControl"
+            }
+          ]
+        }
+      },
+      {
+        "type": "card",
+        "title": "AvatarGroup 头像组",
+        "children": {
+          "type": "avatarGroup",
+          "label": "项目成员",
+          "max": 2,
+          "children": [
+            {
+              "type": "avatar",
+              "name": "林文"
+            },
+            {
+              "type": "avatar",
+              "name": "周宁"
+            },
+            {
+              "type": "avatar",
+              "name": "苏琪"
+            }
+          ]
+        }
       }
     ]
   }

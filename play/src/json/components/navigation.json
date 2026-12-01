@@ -8,6 +8,31 @@
     "children": [
       {
         "type": "card",
+        "title": "菜单",
+        "children": {
+          "type": "menu",
+          "label": "工作区",
+          "items": [
+            {
+              "id": "overview",
+              "label": "概览"
+            },
+            {
+              "id": "reports",
+              "label": "报告"
+            },
+            {
+              "id": "settings",
+              "label": "设置",
+              "disabled": true
+            }
+          ],
+          "horizontal": true,
+          "changeAction": "recordControl"
+        }
+      },
+      {
+        "type": "card",
         "title": "面包屑",
         "children": {
           "type": "breadcrumb",

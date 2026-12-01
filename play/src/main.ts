@@ -1,7 +1,6 @@
 import { createApp } from 'vue'
 import App from './App.vue'
 import Icon from '@kfl-ui/components/icon'
-import '@kfl-ui/theme-chalk/src/index.scss'
 import KflTree from '@kfl-ui/components/tree'
 import KflCheckbox from '@kfl-ui/components/checkbox'
 import KflHtmlPreview from '@kfl-ui/components/html-preview'

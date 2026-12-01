@@ -128,33 +128,6 @@
       },
       {
         "type": "card",
-        "title": "穿梭框",
-        "children": {
-          "type": "transfer",
-          "label": "验收范围",
-          "options": [
-            {
-              "value": "api",
-              "label": "接口验收"
-            },
-            {
-              "value": "docs",
-              "label": "组件文档"
-            },
-            {
-              "value": "release",
-              "label": "发布检查",
-              "disabled": true
-            }
-          ],
-          "defaultValue": [
-            "docs"
-          ],
-          "changeAction": "recordControl"
-        }
-      },
-      {
-        "type": "card",
         "title": "描述列表",
         "children": {
           "type": "descriptions",
@@ -194,31 +167,6 @@
               "description": "覆盖键盘及鼠标操作。"
             }
           ]
-        }
-      },
-      {
-        "type": "card",
-        "title": "菜单",
-        "children": {
-          "type": "menu",
-          "label": "工作区",
-          "items": [
-            {
-              "id": "overview",
-              "label": "概览"
-            },
-            {
-              "id": "reports",
-              "label": "报告"
-            },
-            {
-              "id": "settings",
-              "label": "设置",
-              "disabled": true
-            }
-          ],
-          "horizontal": true,
-          "changeAction": "recordControl"
         }
       },
       {

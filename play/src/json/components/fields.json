@@ -8,6 +8,33 @@
     "children": [
       {
         "type": "card",
+        "title": "穿梭框",
+        "children": {
+          "type": "transfer",
+          "label": "验收范围",
+          "options": [
+            {
+              "value": "api",
+              "label": "接口验收"
+            },
+            {
+              "value": "docs",
+              "label": "组件文档"
+            },
+            {
+              "value": "release",
+              "label": "发布检查",
+              "disabled": true
+            }
+          ],
+          "defaultValue": [
+            "docs"
+          ],
+          "changeAction": "recordControl"
+        }
+      },
+      {
+        "type": "card",
         "title": "文本输入",
         "children": {
           "type": "input",
