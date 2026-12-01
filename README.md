@@ -1,71 +1,104 @@
-<!--
- * @Author: FirstsnowLucky firstsnow1119@163.com
- * @Date: 2025-05-13 11:26:16
- * @LastEditors: FirstsnowLucky firstsnow1119@163.com
- * @LastEditTime: 2025-05-13 11:26:20
- * @FilePath: \kfl-component\README.md
- * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
--->
 # KFL-UI 组件库
 
-## 简介
+KFL-UI 支持 Vue 3.5+ 和 React 18／19。两端共用 TypeScript 类型、默认主题和 JSON Schema。通过一个 `Schema` 可以组合表格、表单、弹窗、菜单和其他组件，动态数据、业务动作和自定义内容由应用提供。
 
-KFL-UI 是一个基于 Vue 3 的轻量级组件库，提供了一系列易用、美观的UI组件，帮助开发者快速构建现代化的Web应用界面。
+## 安装与构建
 
-## 特性
+本仓库使用 pnpm 10。在仓库根目录执行：
 
-- 🚀 基于 Vue 3 和 TypeScript 开发
-- 📦 提供丰富的基础组件
-- 🎨 可定制的主题
-- 📚 详细的文档和示例
-
-## 组件
-
-目前包含的组件：
-
-- 基础组件
-  - Icon 图标
-- 数据展示
-  - Tree 树形控件
-- 表单组件
-  - Checkbox 复选框
-- 特殊组件
-  - html-preview 代码预览
-
-## 安装
-
-```bash
-npm install kfl-ui
-# 或
-yarn add kfl-ui
-# 或
-pnpm add kfl-ui
+```sh
+pnpm install
+pnpm build:components
+pnpm pack
 ```
 
-## 快速开始
+把生成的 `.tgz` 安装到使用组件的应用中。当前包名为 `kfl-ui`。Vue 应用需要 Vue 3.5+，React 应用需要 React 和 React DOM 18 或 19。两端入口可分别使用。
 
-```js
-import { createApp } from 'vue'
-import App from './App.vue'
-import KflUI from 'kfl-ui'
-import 'kfl-ui/dist/style.css'
+## 用 JSON 渲染
 
-const app = createApp(App)
-app.use(KflUI)
-app.mount('#app')
+将下列配置保存为 `menu.json`。菜单的 `layout` 可以设为 `horizontal` 或 `vertical`，省略时默认垂直。
+
+```json
+{
+  "type": "menu",
+  "label": "工作区导航",
+  "layout": "horizontal",
+  "defaultSelected": "overview",
+  "className": "workspace-menu",
+  "changeAction": "selectSection",
+  "items": [
+    { "id": "overview", "label": "概览" },
+    { "id": "reports", "label": "报告" }
+  ]
+}
 ```
 
-## 文档
+### Vue
 
-访问我们的[文档网站](https://github.com/Fristsnow/kfl-component)获取更多信息。
+```vue
+<script setup lang="ts">
+import { Schema, type SchemaActions, type SchemaNode } from 'kfl-ui/vue'
+import menu from './menu.json'
 
-## 许可证
+const config = menu as SchemaNode
+const actions: SchemaActions = {
+  selectSection: ({ value }) => console.log(value),
+}
+</script>
 
-[MIT](LICENSE)
-## Vue 与 React 组件
+<template>
+  <Schema :config="config" :actions="actions" />
+</template>
+```
 
-新增 Table 表格、Form 表单、Overlay 弹窗与抽屉、Image 图片、AsyncButton 异步按钮、Waterfall 瀑布流和 Tabs 选项卡。Vue 3.5+ 从 `kfl-ui/vue` 导入，React 18/19 从 `kfl-ui/react` 导入，浏览器构建会自动加载默认样式。
+### React
 
-组件源码位于 [packages/components/dual](packages/components/dual)。运行 `pnpm build:components` 生成组件包，运行 `pnpm devC` 启动文档站。安装方式、API 和双端示例请参阅 [Vue 与 React 组件文档](docs/components/dual/index.md)。
+```tsx
+import { Schema, type SchemaActions, type SchemaNode } from 'kfl-ui/react'
+import menu from './menu.json'
 
-双端组件按目录组织。每个组件通过自身的 `index.ts` 导出类型和实现，`src/view.ts` 放视图，`src/types.ts` 放组件类型。支持独立导入的组件在各自目录提供 `vue.ts` 与 `react.ts`。Schema 有独立的配置时，将转换逻辑放在该组件的 `src/schema.ts`。JSON 样式只用 `className` 声明语义类名，具体规则写在应用样式表。
+const config = menu as SchemaNode
+const actions: SchemaActions = {
+  selectSection: ({ value }) => console.log(value),
+}
+
+export default function App() {
+  return <Schema config={config} actions={actions} />
+}
+```
+
+通过 `data` 传入运行时数据，通过 `actions` 注册配置引用的动作。自定义内容使用 Vue 具名插槽或 React 的 `slots` 渲染函数。表格、表单、弹窗、图片、异步按钮、瀑布流、过渡组件和 Tabs 也可从对应框架入口独立导入。
+
+## 默认样式与定制
+
+默认主题参考 Naive UI 的视觉风格。识别浏览器导出条件的构建器会随组件加载默认样式。若构建器使用服务端入口，可在客户端入口显式导入 `kfl-ui/styles.css`。
+
+JSON 的 `className` 只声明语义类名，具体样式写在外部 CSS 或 Sass：
+
+```css
+.workspace-menu {
+  --kfl-theme-primary: #365b94;
+}
+```
+
+自行编译主题时，从 `kfl-ui/vue/unstyled` 或 `kfl-ui/react/unstyled` 导入组件，再加载 `kfl-ui/styles.scss`。[样式覆盖指南](docs/components/dual/schema-styles.md)
+
+## 本地开发
+
+| 命令 | 用途 |
+| --- | --- |
+| `pnpm dev` | 启动组件测试项目 |
+| `pnpm devC` | 启动 VitePress 文档站 |
+| `pnpm build:styles` | 从 Sass 生成默认 CSS |
+| `pnpm build:components` | 构建组件包、样式和类型声明 |
+| `pnpm build` | 构建组件包、测试项目和文档 |
+
+测试项目打开后，进入「组件展台」可体验组件。表格与瀑布流示例使用本地 mock 数据。
+
+## 目录与文档
+
+- [组件源码](packages/components/dual)按组件分目录维护。各组件的 `index.ts` 为模块入口，`src/` 存放视图、类型和配置转换。
+- [测试项目 JSON](play/src/json)按功能拆分，由 `index.ts` 组合。
+- [组件索引](docs/components/dual/config-components.md)提供各组件的独立 JSON 示例和字段说明。
+- [Schema 渲染指南](docs/components/dual/schema.md)介绍配置组合、动作和插槽。
+- [Word 配置手册](docs/handbook/kfl-ui-schema.docx)可离线查阅。
