@@ -18,6 +18,7 @@ const componentGroup = (text, entries) => ({
 const componentGroups = [
   componentGroup("基础组件", [
     ["button", "Button 按钮"],
+    ["button-group", "ButtonGroup 按钮组"],
     ["async-button", "AsyncButton 异步按钮"],
     ["icon", "Icon 图标"],
     ["text", "Text 文本"],
@@ -29,6 +30,7 @@ const componentGroups = [
     ["group", "Group 分组"],
     ["slot", "Slot 插槽"],
     ["flex", "Flex 弹性布局"],
+    ["space", "Space 间距"],
     ["grid", "Grid 网格布局"],
     ["card", "Card 卡片"],
     ["splitter", "Splitter 分割面板"],
@@ -79,6 +81,7 @@ const componentGroups = [
     ["collapse", "Collapse 折叠面板"],
     ["image", "Image 图片"],
     ["avatar", "Avatar 头像"],
+    ["avatar-group", "AvatarGroup 头像组"],
     ["badge", "Badge 徽标"],
     ["tag", "Tag 标签"],
     ["carousel", "Carousel 轮播"],

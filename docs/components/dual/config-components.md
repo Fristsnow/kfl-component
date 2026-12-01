@@ -185,3 +185,9 @@
 - [瀑布流 `waterfall`](./schema-components/waterfall)
 - [过渡 `transition`](./schema-components/transition)
 - [选项卡 `tabs`](./schema-components/tabs)
+
+## 补充组件
+
+- [Space 间距](./schema-components/space)
+- [ButtonGroup 按钮组](./schema-components/button-group)
+- [AvatarGroup 头像组](./schema-components/avatar-group)
