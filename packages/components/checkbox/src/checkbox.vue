@@ -74,3 +74,5 @@ const handleChange = () => {
   emit('change', model.value)
 }
 </script>
+
+<style lang="scss" src="@kfl-ui/theme-chalk/src/checkbox.scss"></style>

@@ -86,3 +86,5 @@ const handleCheckChange = (node: TreeNode, checked: boolean) => {
   emit('check-change', node, checked)
 }
 </script>
+
+<style lang="scss" src="@kfl-ui/theme-chalk/src/tree.scss"></style>

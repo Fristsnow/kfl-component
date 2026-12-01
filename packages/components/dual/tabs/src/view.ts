@@ -13,7 +13,7 @@ export function createTabsView<N>({ id, state, el }: View<N>, initial: string | 
       if (activeId === undefined) setSelected(next)
       onActiveChange?.(next)
     }
-    return el('div', { class: joinClassNames('kfl-dual-tabs', className) },
+    return el('div', { 'data-kfl-component': 'tabs', class: joinClassNames('kfl-dual-tabs', className) },
       el('div', { role: 'tablist', 'data-kfl-part': 'tab-list', 'aria-label': '选项卡' }, items.map((item, index) => {
         const active = current?.id === item.id
         return el('button', {

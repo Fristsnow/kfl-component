@@ -31,3 +31,5 @@ const style = computed(() => {
     }
 })
 </script>
+
+<style lang="scss" src="@kfl-ui/theme-chalk/src/icon.scss"></style>

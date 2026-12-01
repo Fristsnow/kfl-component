@@ -16,7 +16,7 @@ export function createWaterfallView<N, Item>({ state, ref, onDispose, el }: View
   return (props: WaterfallProps<N, Item>) => {
     const { children, minColumnWidth = 220, gap = 16, loadPage, renderItem } = props
     const cards = el('div', {
-      class: joinClassNames('kfl-dual-waterfall', loadPage ? undefined : props.className),
+      'data-kfl-component': 'waterfall', class: joinClassNames('kfl-dual-waterfall', loadPage ? undefined : props.className),
       style: { columnWidth: Math.max(1, minColumnWidth) + 'px', columnGap: Math.max(0, gap) + 'px', '--kfl-dual-gap': Math.max(0, gap) + 'px' },
     }, children, items().map((item, index) => el('div', { key: index }, renderItem?.(item) ?? String(item))))
     if (!loadPage) return cards
@@ -43,7 +43,7 @@ export function createWaterfallView<N, Item>({ state, ref, onDispose, el }: View
         }
       }
     }
-    return el('div', { class: joinClassNames('kfl-dual-waterfall-paged', props.className) }, cards,
+    return el('div', { 'data-kfl-component': 'waterfall', class: joinClassNames('kfl-dual-waterfall-paged', props.className) }, cards,
       el('div', { class: 'kfl-dual-waterfall-controls' },
         more()
           ? el('button', { type: 'button', class: 'kfl-dual-button', disabled: pending(), 'aria-busy': pending(), onClick: loadMore },

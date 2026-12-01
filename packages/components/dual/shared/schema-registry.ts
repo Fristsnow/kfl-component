@@ -122,7 +122,16 @@ import type { SplitterConfig } from '../splitter'
 import { renderCalendar } from '../calendar'
 import type { CalendarConfig } from '../calendar'
 
-export type NativeNode = TypographyConfig
+import { renderSpace } from '../space'
+import type { SpaceConfig } from '../space'
+
+import { renderButtonGroup } from '../button-group'
+import type { ButtonGroupConfig } from '../button-group'
+
+import { renderAvatarGroup } from '../avatar-group'
+import type { AvatarGroupConfig } from '../avatar-group'
+
+export type NativeNode = AvatarGroupConfig | ButtonGroupConfig | SpaceConfig | TypographyConfig
   | LinkConfig
   | DividerConfig
   | FlexConfig
@@ -185,6 +194,9 @@ export type NativeNode = TypographyConfig
   | CalendarConfig
 
 const renderers = {
+  avatarGroup: renderAvatarGroup,
+  buttonGroup: renderButtonGroup,
+  space: renderSpace,
   typography: renderTypography,
   link: renderLink,
   divider: renderDivider,

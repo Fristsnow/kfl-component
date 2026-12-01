@@ -7,7 +7,7 @@
   font-size: 14px;
   cursor: pointer;
   user-select: none;
-  margin-right: 30px;
+  margin-inline-end: 0;
   
   @include e(input) {
     white-space: nowrap;
@@ -64,8 +64,8 @@
   &.is-checked {
     .#{$namespace}-checkbox__input {
       .#{$namespace}-checkbox__inner {
-        background-color: #409eff;
-        border-color: #409eff;
+        background-color: var(--kfl-theme-primary, #18a058);
+        border-color: var(--kfl-theme-primary, #18a058);
         
         &:after {
           transform: rotate(45deg) scaleY(1);
@@ -99,5 +99,15 @@
       color: #c0c4cc;
       cursor: not-allowed;
     }
+  }
+}
+.kfl-checkbox:focus-within .kfl-checkbox__inner {
+  outline: 2px solid var(--kfl-theme-primary, #18a058);
+  outline-offset: 2px;
+}
+@media (prefers-color-scheme: dark) {
+  .kfl-checkbox:not(.is-checked):not(.is-disabled) .kfl-checkbox__inner {
+    background-color: var(--kfl-theme-surface, #18181c);
+    border-color: #ffffff3d;
   }
 }

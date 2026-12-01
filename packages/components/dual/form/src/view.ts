@@ -5,7 +5,7 @@ import type { FormValue, FormProps } from './types'
 export function createFormView<N>({ id, el }: View<N>) {
   const prefix = id()
   return (props: FormProps) => el('form', {
-    class: joinClassNames('kfl-dual-form', props.className), 'data-kfl-part': 'form',
+    'data-kfl-component': 'form', class: joinClassNames('kfl-dual-form', props.className), 'data-kfl-part': 'form',
     onSubmit: (event: Event) => {
       event.preventDefault()
       props.onSubmit({ ...props.values })

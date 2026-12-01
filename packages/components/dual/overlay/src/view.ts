@@ -16,7 +16,7 @@ export function createOverlayView<N>({ id, ref, afterRender, el }: View<N>, prop
     const { title, variant = 'dialog', children, footer, onOpenChange, closeOnBackdrop, className } = props()
     return el('dialog', {
       ref: (element: HTMLDialogElement | null) => { dialog.current = element },
-      class: joinClassNames('kfl-dual-overlay kfl-dual-' + variant, className), 'data-kfl-part': 'overlay',
+      'data-kfl-component': 'overlay', class: joinClassNames('kfl-dual-overlay kfl-dual-' + variant, className), 'data-kfl-part': 'overlay',
       'aria-labelledby': heading,
       onCancel: (event: Event) => { event.preventDefault(); onOpenChange(false) },
       onClick: (event: MouseEvent) => {

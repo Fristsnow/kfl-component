@@ -77,7 +77,7 @@ export function createTableView<N>({ state, ref, el }: View<N>) {
     })
     const spacer = (count: number, key: string) => count > 0 && el('tr', { key, 'aria-hidden': 'true', class: 'kfl-dual-spacer' },
       el('td', { colspan, style: { height: count * rowHeight + 'px' } }))
-    return el('div', { class: joinClassNames('kfl-dual-table-wrap', props.className), 'data-kfl-part': 'table-root' },
+    return el('div', { 'data-kfl-component': 'table', class: joinClassNames('kfl-dual-table-wrap', props.className), 'data-kfl-part': 'table-root' },
       el('div', {
         class: 'kfl-dual-table-scroll' + (props.fixedHeader ? ' kfl-dual-fixed-header' : '') + (virtual ? ' kfl-dual-virtual' : ''),
         style: { maxHeight: props.height || virtual || props.fixedHeader ? height + 'px' : undefined, '--kfl-row-height': rowHeight + 'px' },

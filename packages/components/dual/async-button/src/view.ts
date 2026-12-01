@@ -7,7 +7,7 @@ export function createAsyncButtonView<N>({ ref, state, el }: View<N>) {
   const [pending, setPending] = state(false)
   const [failed, setFailed] = state(false)
   return ({ action, children, disabled, onError, className, pendingText = '处理中…', errorText = '操作失败，请重试' }: AsyncButtonProps<N>) =>
-    el('span', { class: joinClassNames('kfl-dual-async', className) },
+    el('span', { 'data-kfl-component': 'asyncButton', class: joinClassNames('kfl-dual-async', className) },
       el('button', {
         type: 'button', class: 'kfl-dual-button', disabled: disabled || pending(), 'aria-busy': pending(),
         onClick: async () => {

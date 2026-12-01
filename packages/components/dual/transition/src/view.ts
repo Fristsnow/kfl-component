@@ -5,7 +5,7 @@ import type { TransitionProps } from './types'
 export function createTransitionView<N>({ el }: View<N>, { show, effect = 'fade', duration = 180, children, className }: TransitionProps<N>) {
   const milliseconds = Number.isFinite(duration) ? Math.max(0, duration) : 180
   return el('div', {
-    class: joinClassNames('kfl-dual-transition kfl-dual-transition-' + effect, className),
+    'data-kfl-component': 'transition', class: joinClassNames('kfl-dual-transition kfl-dual-transition-' + effect, className),
     'data-show': show ? 'true' : 'false',
     'aria-hidden': show ? undefined : 'true',
     style: { '--kfl-transition-duration': milliseconds + 'ms' },

@@ -11,13 +11,13 @@ export function createImageView<N>({ state, el }: View<N>) {
     const fallbackKey = JSON.stringify([src, fallbackSrc])
     if (failed && (!usingFallback || failedFallback() === fallbackKey)) {
       return el('span', {
-        class: joinClassNames('kfl-dual-image kfl-dual-image-error', className), role: alt ? 'img' : undefined,
+        'data-kfl-component': 'image', class: joinClassNames('kfl-dual-image kfl-dual-image-error', className), role: alt ? 'img' : undefined,
         'aria-label': alt || undefined, 'aria-hidden': alt ? undefined : 'true', style: { width: width === undefined ? undefined : width + 'px', height: height === undefined ? undefined : height + 'px' },
       }, alt)
     }
     const effectiveSrc = usingFallback ? fallbackSrc : src
     return el('img', {
-      key: effectiveSrc, class: joinClassNames('kfl-dual-image', className), src: effectiveSrc, alt, width, height, loading, style: { objectFit: fit },
+      key: effectiveSrc, 'data-kfl-component': 'image', class: joinClassNames('kfl-dual-image', className), src: effectiveSrc, alt, width, height, loading, style: { objectFit: fit },
       onError: () => usingFallback ? setFailedFallback(fallbackKey) : setFailedSrc(src),
     })
   }
