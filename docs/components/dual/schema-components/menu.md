@@ -23,12 +23,12 @@
       "disabled": true
     }
   ],
-  "horizontal": true,
+  "layout": "horizontal",
   "changeAction": "recordControl"
 }
 ```
 
-在 actions 中注册 recordControl。
+在 actions 中注册 recordControl。将 layout 设为 vertical 即可切换成垂直菜单。未设置 layout 时沿用 horizontal，两个字段均省略时默认垂直。
 
 ## 配置字段
 
@@ -42,7 +42,8 @@
 | `items` | 是 | `readonly TreeItem[]` |
 | `selected` | 否 | `string` |
 | `defaultSelected` | 否 | `string` |
-| `horizontal` | 否 | `boolean` |
+| `layout` | 否 | `horizontal` 或 `vertical` |
+| `horizontal` | 否 | `boolean`，兼容旧配置 |
 | `changeAction` | 否 | `string` |
 
 [查看样式作用域](../schema-styles) · [返回配置组件](../config-components)

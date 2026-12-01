@@ -42,7 +42,7 @@
 | `collapse` | `items: [{ id, label, content, disabled }]`、`defaultOpen`、`accordion`、`changeAction` |
 | `pagination` | `total`、`pageSize`、`page`／`defaultPage`、`changeAction` |
 | `anchor` | `items: [{ id, label }]`，目标节点设置同名 `anchorId` |
-| `tree`、`menu` | `label`、`items: [{ id, label, disabled, children }]`、`selected`／`defaultSelected`、`changeAction`。Tree 可配置 `defaultExpanded`，Menu 可配置 `horizontal` |
+| `tree`、`menu` | `label`、`items: [{ id, label, disabled, children }]`、`selected`／`defaultSelected`、`changeAction`。Tree 可配置 `defaultExpanded`，Menu 可配置 `layout` 为 `horizontal` 或 `vertical` |
 | `dropdown` | `label`、`items: [{ id, label, disabled }]`、`action` |
 
 页码从 1 开始，步骤下标从 0 开始。折叠面板变化时回传打开项 ID 数组。

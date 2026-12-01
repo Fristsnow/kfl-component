@@ -8,7 +8,7 @@
     "children": [
       {
         "type": "card",
-        "title": "菜单",
+        "title": "水平菜单",
         "children": {
           "type": "menu",
           "label": "工作区",
@@ -27,8 +27,33 @@
               "disabled": true
             }
           ],
-          "horizontal": true,
-          "changeAction": "recordControl"
+          "changeAction": "recordControl",
+          "layout": "horizontal"
+        }
+      },
+      {
+        "title": "垂直菜单",
+        "type": "card",
+        "children": {
+          "layout": "vertical",
+          "items": [
+            {
+              "id": "overview",
+              "label": "概览"
+            },
+            {
+              "id": "reports",
+              "label": "报告"
+            },
+            {
+              "id": "settings",
+              "label": "设置",
+              "disabled": true
+            }
+          ],
+          "changeAction": "recordControl",
+          "type": "menu",
+          "label": "工作区侧栏"
         }
       },
       {

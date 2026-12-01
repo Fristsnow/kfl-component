@@ -930,3 +930,6 @@ $danger-dark: #e88080 !default;
   background: color-mix(in srgb, var(--kfl-ui-accent) 8%, var(--kfl-ui-surface));
 }
 [data-kfl-component="menu"] .kfl-ui-tree button[aria-pressed="true"] { font-weight: 500; }
+
+.kfl-ui-menu-vertical > ul { display: grid; gap: 2px; }
+.kfl-ui-menu-vertical button { width: 100%; }
