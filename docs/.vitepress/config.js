@@ -122,6 +122,7 @@ module.exports = {
       { text: '首页', link: '/' },
       { text: '指南', link: '/guide/' },
       { text: '组件', link: '/components/dual/config-components' },
+      { text: '路由', link: '/components/router/index' },
       { text: 'GitHub', link: 'https://github.com/Fristsnow' }
     ],
     sidebar: {
@@ -175,7 +176,7 @@ module.exports = {
         {
           text: '路由',
           items: [
-            { text: '自动化路由', link: '/components/router/index' },
+            { text: 'JSON 路由与自动页面发现', link: '/components/router/index' },
           ]
         }
       ]

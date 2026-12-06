@@ -69,6 +69,12 @@ export default function App() {
 
 通过 `data` 传入运行时数据，通过 `actions` 注册配置引用的动作。自定义内容使用 Vue 具名插槽或 React 的 `slots` 渲染函数。表格、表单、弹窗、图片、异步按钮、瀑布流、过渡组件和 Tabs 也可从对应框架入口独立导入。
 
+## JSON 路由与自动页面识别
+
+路由工具由 `@kfl-ui/utils` 提供。Vue 3 和 React 可以共用 `routes.json`，集中配置路径、页面组件、嵌套、重定向和元信息。`src/views` 中符合约定的页面组件仍会自动注册。[Vue 和 React 路由接入指南](docs/components/router/index.md)
+
+本仓库的 Vue 示例将首页重定向到 `/components`，并配置了 `/tools` 子路由。对应的配置和入口见 [routes.json](play/src/routes.json) 和 [main.ts](play/src/main.ts)。
+
 ## 默认样式与定制
 
 默认主题参考 Naive UI 的视觉风格。识别浏览器导出条件的构建器会随组件加载默认样式。若构建器使用服务端入口，可在客户端入口显式导入 `kfl-ui/styles.css`。
@@ -92,6 +98,7 @@ JSON 的 `className` 只声明语义类名，具体样式写在外部 CSS 或 Sa
 | `pnpm build:styles` | 从 Sass 生成默认 CSS |
 | `pnpm build:components` | 构建组件包、样式和类型声明 |
 | `pnpm build` | 构建组件包、测试项目和文档 |
+| `pnpm --filter @kfl-ui/utils test` | 验证 Vue 和 React 路由 |
 
 测试项目打开后，进入「组件展台」可体验组件。表格与瀑布流示例使用本地 mock 数据。
 
