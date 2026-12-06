@@ -33,6 +33,12 @@ export interface ResolvedRoute {
   children: ResolvedRoute[]
 }
 
+export interface RouteMenuItem {
+  id: string
+  label: string
+  children?: RouteMenuItem[]
+}
+
 const indexFiles = {
   vue: ['index.vue'],
   react: ['index.tsx', 'index.jsx', 'index.ts', 'index.js'],
@@ -71,6 +77,10 @@ function discoverComponents(framework: RouteFramework, options: RouteOptions): M
 export function resolveRoutes(framework: RouteFramework, options: RouteOptions): ResolvedRoute[] {
   const discovered = discoverComponents(framework, options)
   const claimed = new Set<string>()
+  const byPath = new Map<string, ResolvedRoute>()
+  const layouts = new Set<ResolvedRoute>()
+  const moved = new Map<string, string>()
+  const topLevelOverrides = new Map<ResolvedRoute, string>()
 
   function configure(entries: RouteConfig[], parent?: string, sourceParent = parent): ResolvedRoute[] {
     const result: ResolvedRoute[] = []
@@ -90,6 +100,7 @@ export function resolveRoutes(framework: RouteFramework, options: RouteOptions):
       if (sourcePath !== undefined && source !== undefined) claimed.add(sourcePath)
       if (path !== '') claimed.add(fullPath)
       if (entry.enabled === false) continue
+      if (from && from !== fullPath && path !== '') moved.set(from, fullPath)
 
       const reference = entry.component
       const component = reference === undefined
@@ -105,21 +116,124 @@ export function resolveRoutes(framework: RouteFramework, options: RouteOptions):
         throw new Error(`Route "${fullPath}" has both a redirect and an index child`)
       }
 
-      result.push({
+      const route: ResolvedRoute = {
         path,
         name: entry.name ?? (path === '' ? `${fullPath}:index` : getRouteName(fullPath)),
         component,
         meta: { ...entry.meta },
         redirect,
         children,
-      })
+      }
+      if (entry.children) layouts.add(route)
+      if (path !== '') byPath.set(fullPath, route)
+      if (parent === undefined && fullPath.lastIndexOf('/') > 0 &&
+          reference === undefined && from === undefined && entry.children === undefined && redirect === undefined) {
+        topLevelOverrides.set(route, fullPath)
+      }
+      result.push(route)
     }
     return result
   }
 
-  const routes = configure(options.config?.routes ?? [])
+  const configured = configure(options.config?.routes ?? [])
+  const remaining = new Map<string, string>()
   for (const [path, component] of discovered) {
-    if (!claimed.has(path)) routes.push({ path, name: getRouteName(path), component, meta: {}, children: [] })
+    if (claimed.has(path)) continue
+
+    let target = path
+    for (let slash = path.lastIndexOf('/'); slash > 0; slash = path.lastIndexOf('/', slash - 1)) {
+      const replacement = moved.get(path.slice(0, slash))
+      if (replacement) {
+        target = joinRoutePath(replacement, path.slice(slash + 1))
+        break
+      }
+    }
+    if (!claimed.has(target) && (!remaining.has(target) || target === path)) remaining.set(target, component)
   }
+
+  const directories = new Set<string>()
+  for (const path of [...discovered.keys(), ...remaining.keys()]) {
+    for (let directory = path; directory; directory = directory.slice(0, directory.lastIndexOf('/'))) {
+      directories.add(directory)
+    }
+  }
+  const routes = configured.filter(route => !directories.has(topLevelOverrides.get(route) ?? ''))
+  const configuredRoot = byPath.get('/')
+  const rootLayout = configuredRoot && layouts.has(configuredRoot) ? configuredRoot : undefined
+
+  function addDirectory(path: string): ResolvedRoute {
+    const existing = byPath.get(path)
+    if (existing) return existing
+
+    const slash = path.lastIndexOf('/')
+    const parent = slash > 0 ? addDirectory(path.slice(0, slash)) : path === '/' ? undefined : rootLayout
+    const route: ResolvedRoute = {
+      path: parent ? path.slice(slash + 1) : path,
+      name: getRouteName(path),
+      component: remaining.get(path),
+      meta: {},
+      children: [],
+    }
+    byPath.set(path, route)
+    const siblings = parent?.children ?? routes
+    siblings.push(route)
+    return route
+  }
+
+  for (const [route, path] of topLevelOverrides) {
+    if (!directories.has(path)) continue
+    const slash = path.lastIndexOf('/')
+    const parent = addDirectory(path.slice(0, slash))
+    route.path = path.slice(slash + 1)
+    parent.children.push(route)
+  }
+  for (const path of remaining.keys()) addDirectory(path)
+
+  for (const route of byPath.values()) {
+    if (!route.component || !route.children.length || layouts.has(route)) continue
+
+    // A discovered index page stays navigable without acting as a layout for its siblings.
+    if (!route.redirect) {
+      route.children.unshift({
+        path: '',
+        name: route.name,
+        component: route.component,
+        meta: route.meta,
+        children: [],
+      })
+      route.name += ':group'
+    }
+    route.component = undefined
+  }
+
   return routes
+}
+
+export function createRouteMenu(routes: readonly ResolvedRoute[]): RouteMenuItem[] {
+  function items(branch: readonly ResolvedRoute[], parent = '', parentTitle?: string): RouteMenuItem[] {
+    const result: RouteMenuItem[] = []
+    for (const route of branch) {
+      const path = joinRoutePath(parent, route.path)
+      if (route.meta.hideInMenu === true || /(?:^|\/)(?:[:*])/.test(path)) continue
+
+      const title = typeof route.meta.title === 'string' ? route.meta.title : undefined
+      const pathLabel = path.split('/').pop() || '首页'
+      const children = items(route.children, path, title)
+      if (children.length) {
+        if (path === '/' && route.redirect) {
+          result.push(...children)
+          continue
+        }
+        if (route.component && !route.redirect && !route.children.some(child => child.path === '')) {
+          children.unshift({ id: path, label: '概览' })
+        }
+        result.push({ id: `group:${path}`, label: title ?? pathLabel, children })
+      } else if (route.component && !route.redirect) {
+        const label = route.path === '' && title === parentTitle ? '概览' : title
+        result.push({ id: path, label: label ?? pathLabel })
+      }
+    }
+    return result
+  }
+  return items(routes)
 }
