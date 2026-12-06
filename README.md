@@ -100,7 +100,7 @@ JSON 的 `className` 只声明语义类名，具体样式写在外部 CSS 或 Sa
 | `pnpm build` | 构建组件包、测试项目和文档 |
 | `pnpm --filter @kfl-ui/utils test` | 验证 Vue 和 React 路由 |
 
-测试项目打开后，进入「组件展台」可体验组件。表格与瀑布流示例使用本地 mock 数据。
+测试项目打开后，进入「组件展台」可体验组件。表格与瀑布流示例使用本地 mock 数据。[本地示例与路由说明](play/README.md)
 
 ## 目录与文档
 
