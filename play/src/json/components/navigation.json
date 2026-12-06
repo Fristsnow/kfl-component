@@ -19,7 +19,18 @@
             },
             {
               "id": "reports",
-              "label": "报告"
+              "label": "报告",
+              "children": [
+                {
+                  "id": "sales",
+                  "label": "销售报表",
+                  "children": [
+                    { "id": "sales-daily", "label": "每日汇总" },
+                    { "id": "sales-regions", "label": "地区汇总" }
+                  ]
+                },
+                { "id": "inventory", "label": "库存报表" }
+              ]
             },
             {
               "id": "settings",
@@ -36,6 +47,7 @@
         "type": "card",
         "children": {
           "layout": "vertical",
+          "defaultSelected": "sales-daily",
           "items": [
             {
               "id": "overview",
@@ -43,7 +55,18 @@
             },
             {
               "id": "reports",
-              "label": "报告"
+              "label": "报告",
+              "children": [
+                {
+                  "id": "sales",
+                  "label": "销售报表",
+                  "children": [
+                    { "id": "sales-daily", "label": "每日汇总" },
+                    { "id": "sales-regions", "label": "地区汇总" }
+                  ]
+                },
+                { "id": "inventory", "label": "库存报表" }
+              ]
             },
             {
               "id": "settings",
