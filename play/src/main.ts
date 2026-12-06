@@ -4,7 +4,8 @@ import Icon from '@kfl-ui/components/icon'
 import KflTree from '@kfl-ui/components/tree'
 import KflCheckbox from '@kfl-ui/components/checkbox'
 import KflHtmlPreview from '@kfl-ui/components/html-preview'
-import {createRouterFromGlobs, type PageConfig} from '@kfl-ui/utils/autoRouter'
+import { createVueRouter } from '@kfl-ui/utils/autoRouter'
+import config from './routes.json'
 
 const app = createApp(App)
 
@@ -12,15 +13,8 @@ const plugins = [Icon, KflTree, KflCheckbox, KflHtmlPreview]
 
 plugins.forEach((plugin) => app.use(plugin))
 
-const pages = {
-    ...import.meta.glob('/src/views/**/page.ts', { eager: true, import: 'default' }),
-} as Record<string, PageConfig>;
-
-const components = import.meta.glob('/src/views/**/index.vue');
-
-const router = createRouterFromGlobs(pages, components);
-
-console.log(router, "router")
+const components = import.meta.glob('/src/views/**/*.vue')
+const router = createVueRouter({ config, components })
 
 app.use(router)
 

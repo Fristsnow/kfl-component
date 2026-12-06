@@ -1,0 +1,14 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "meta": { "title": "首页" },
+      "redirect": "/components",
+      "children": [
+        { "path": "components", "meta": { "title": "组件测试" } },
+        { "path": "tools", "meta": { "title": "工具" } }
+      ]
+    },
+    { "path": "/hhh", "meta": { "title": "工具" } }
+  ]
+}
