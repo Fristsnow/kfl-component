@@ -15,7 +15,7 @@ KFL Migrate Tools 是一个轻量级的 Java 数据库迁移工具，支持基�
 <dependency>
   <groupId>com.kfl</groupId>
   <artifactId>kfl-migrate-tools</artifactId>
-  <version>1.0.1</version>
+  <version>1.0.4</version>
 </dependency>
 ```
 
@@ -23,13 +23,16 @@ KFL Migrate Tools 是一个轻量级的 Java 数据库迁移工具，支持基�
 
 ```yaml
 kfl:
+  api:
+    keys:                      # 接口密钥, 项目支持多key并发调用,key1 挂了走 key2,
+      - key1
   migrate:
     enabled: true             # 是否启用迁移工具，默认true
     auto-migrate: true        # 启动时是否执行 migrate 操作
     auto-seed: true           # 启动时是否执行初始化数据（seed）
-    auto-refresh: false       # 是否先清空再重新 migrate + seed（开发环境可用）
+    auto-refresh: true       # 是否先清空再重新 migrate + seed（开发环境可用）
     auto-rollback: false      # 是否启动时执行 rollback（危险操作，慎用）
-    base-package: com.kfl.migrate.migrations  # 迁移脚本所在包名
+    base-package: com.kfl.migrate.migrations  # 迁移脚本所在包名, 跟随自己的项目结构
 ```
 
 ---
@@ -39,16 +42,24 @@ kfl:
 在 Spring Boot 启动类上添加注解，开启自动迁移：
 
 ```java
-@EnableMigrator(
-    migrate = true,
-    seed = true,
-    refresh = false,
-    basePackage = "com.kfl.migrate.migrations"
-)
 @SpringBootApplication
-public class Application {
+@EnableConfigurationProperties(MigrateProperties.class)
+@Import({GoogleApiAutoConfiguration.class})
+public class DemoUtilsApplication implements CommandLineRunner {
+
+    @Autowired
+    private DataSource dataSource;
+
+    @Autowired
+    private MigrateProperties migrateProperties;
+
     public static void main(String[] args) {
-        SpringApplication.run(Application.class, args);
+        SpringApplication.run(DemoUtilsApplication.class, args);
+    }
+
+    @Override
+    public void run(String... args) throws Exception {
+        MigratorInitializer.init(this, dataSource, migrateProperties);
     }
 }
 ```
@@ -63,45 +74,50 @@ public class Application {
 
 ```java
 public class CreateUsersTable implements Migration {
-    @Override
+
+    public String getName() {
+        return "20240516_01_create_users_table";
+    }
+
     public void up(Connection conn) throws Exception {
         Schema.create("users", table -> {
             table.id("id");
-            table.string("username", 50).notNull().unique();
-            table.string("password", 100).notNull();
+            table.string("username", 50).unique();
+            table.string("password", 32);
+//            table.integer("age", 3);
+            table.enumeration("type", List.of("ADMIN", "USER", "WORKER")).defaultValue("USER");
             table.timestamps();
+            table.text("sss").defaultValue("sss");
         }).apply(conn);
     }
 
-    @Override
     public void down(Connection conn) throws Exception {
         Schema.dropIfExists("users").apply(conn);
+    }
+
+    public void seed(Connection conn) throws SQLException {
+        DBSeeder.seed("users", conn)
+                .rows(
+                        Map.of("username", "admin", "password", "admin123", "type", "ADMIN"),
+                        Map.of("username", "user1", "password", "user123", "type", "USER")
+                )
+                .execute();
+//        DB.table("users", conn).insert(Map.of(
+//                "username", "admin",
+//                "password", "admin123",
+//                "type", "ADMIN"
+//        ));
+//
+//        DB.table("users", conn).insert(Map.of(
+//                "username", "user1",
+//                "password", "user123",
+//                "type", "USER"
+//        ));
     }
 }
 ```
 
 支持常用字段类型及约束，如 `id()`, `string()`, `integer()`, `text()`, `enumeration()`, `timestamps()`, `unique()`, `defaultValue()` 等。
-
----
-
-### 5. 迁移控制 API
-
-你也可以在代码中手动控制迁移：
-
-```java
-@Autowired
-private DataSource dataSource;
-
-public void migrateDatabase() throws SQLException {
-    try (Connection conn = dataSource.getConnection()) {
-        Migrator migrator = new Migrator().autoRegister("com.kfl.migrate.migrations");
-        migrator.migrate(conn);
-        migrator.seed(conn);
-    }
-}
-```
-
----
 
 ## 常见问题
 
@@ -138,6 +154,18 @@ public void migrateDatabase() throws SQLException {
 | `kfl.migrate.base-package`  | 迁移脚本扫描包                          | `com.kfl.migrate.migrations` |
 
 ---
+
+## 工具类
+
+* **线程**
+
+```java
+List<String> list = new List.of();
+// 该并发方法会根据list的长度自动创建线程, 并执行任务
+ParallelTaskExecutor.run(list, l -> {
+    // 业务
+});
+```
 
 ## 贡献 & 联系
 
