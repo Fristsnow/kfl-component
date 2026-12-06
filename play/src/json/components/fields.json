@@ -1,0 +1,294 @@
+{
+  "id": "fields",
+  "label": "输入与选择",
+  "content": {
+    "type": "grid",
+    "minWidth": 235,
+    "gap": 16,
+    "children": [
+      {
+        "type": "card",
+        "title": "穿梭框",
+        "children": {
+          "type": "transfer",
+          "label": "验收范围",
+          "options": [
+            {
+              "value": "api",
+              "label": "接口验收"
+            },
+            {
+              "value": "docs",
+              "label": "组件文档"
+            },
+            {
+              "value": "release",
+              "label": "发布检查",
+              "disabled": true
+            }
+          ],
+          "defaultValue": [
+            "docs"
+          ],
+          "changeAction": "recordControl"
+        }
+      },
+      {
+        "type": "card",
+        "title": "文本输入",
+        "children": {
+          "type": "input",
+          "label": "项目名称",
+          "placeholder": "输入项目名",
+          "maxLength": 32,
+          "changeAction": "recordControl"
+        }
+      },
+      {
+        "type": "card",
+        "title": "多行输入",
+        "children": {
+          "type": "textarea",
+          "label": "补充说明",
+          "rows": 3,
+          "changeAction": "recordControl"
+        }
+      },
+      {
+        "type": "card",
+        "title": "数字输入",
+        "children": {
+          "type": "inputNumber",
+          "label": "预计工时",
+          "min": 0,
+          "step": 0.5,
+          "defaultValue": 2,
+          "changeAction": "recordControl"
+        }
+      },
+      {
+        "type": "card",
+        "title": "单选下拉",
+        "children": {
+          "type": "select",
+          "label": "所属团队",
+          "options": [
+            {
+              "value": "design",
+              "label": "设计"
+            },
+            {
+              "value": "development",
+              "label": "研发"
+            },
+            {
+              "value": "qa",
+              "label": "测试"
+            }
+          ],
+          "defaultValue": "design",
+          "changeAction": "recordControl"
+        }
+      },
+      {
+        "type": "card",
+        "title": "多选下拉",
+        "children": {
+          "type": "select",
+          "label": "参与团队",
+          "options": [
+            {
+              "value": "design",
+              "label": "设计"
+            },
+            {
+              "value": "development",
+              "label": "研发"
+            },
+            {
+              "value": "qa",
+              "label": "测试"
+            }
+          ],
+          "multiple": true,
+          "defaultValue": [
+            "design"
+          ],
+          "changeAction": "recordControl"
+        }
+      },
+      {
+        "type": "card",
+        "title": "多选组",
+        "children": {
+          "type": "checkboxGroup",
+          "label": "通知团队",
+          "options": [
+            {
+              "value": "design",
+              "label": "设计"
+            },
+            {
+              "value": "development",
+              "label": "研发"
+            },
+            {
+              "value": "qa",
+              "label": "测试"
+            }
+          ],
+          "defaultValue": [
+            "design"
+          ],
+          "changeAction": "recordControl"
+        }
+      },
+      {
+        "type": "card",
+        "title": "单选组",
+        "children": {
+          "type": "radioGroup",
+          "label": "处理团队",
+          "options": [
+            {
+              "value": "design",
+              "label": "设计"
+            },
+            {
+              "value": "development",
+              "label": "研发"
+            },
+            {
+              "value": "qa",
+              "label": "测试"
+            }
+          ],
+          "changeAction": "recordControl"
+        }
+      },
+      {
+        "type": "card",
+        "title": "分段控制",
+        "children": {
+          "type": "segmented",
+          "label": "排序偏好",
+          "options": [
+            {
+              "value": "recent",
+              "label": "最近"
+            },
+            {
+              "value": "priority",
+              "label": "优先"
+            }
+          ],
+          "changeAction": "recordControl"
+        }
+      },
+      {
+        "type": "card",
+        "title": "开关",
+        "children": {
+          "type": "switch",
+          "label": "启用邮件提醒",
+          "changeAction": "recordControl"
+        }
+      },
+      {
+        "type": "card",
+        "title": "滑块",
+        "children": {
+          "type": "slider",
+          "label": "调整可见范围",
+          "min": 0,
+          "max": 100,
+          "step": 10,
+          "defaultValue": 40,
+          "changeAction": "recordControl"
+        }
+      },
+      {
+        "type": "card",
+        "title": "日期",
+        "children": {
+          "type": "datePicker",
+          "label": "截止日期",
+          "changeAction": "recordControl"
+        }
+      },
+      {
+        "type": "card",
+        "title": "时间",
+        "children": {
+          "type": "timePicker",
+          "label": "提醒时间",
+          "changeAction": "recordControl"
+        }
+      },
+      {
+        "type": "card",
+        "title": "日期与时间",
+        "children": {
+          "type": "dateTimePicker",
+          "label": "计划发布时间",
+          "changeAction": "recordControl"
+        }
+      },
+      {
+        "type": "card",
+        "title": "颜色",
+        "children": {
+          "type": "colorPicker",
+          "label": "主题颜色",
+          "defaultValue": "#216e53",
+          "changeAction": "recordControl"
+        }
+      },
+      {
+        "type": "card",
+        "title": "自动完成",
+        "children": {
+          "type": "autocomplete",
+          "label": "搜索团队",
+          "options": [
+            {
+              "value": "design",
+              "label": "设计"
+            },
+            {
+              "value": "development",
+              "label": "研发"
+            },
+            {
+              "value": "qa",
+              "label": "测试"
+            }
+          ],
+          "changeAction": "recordControl"
+        }
+      },
+      {
+        "type": "card",
+        "title": "评分",
+        "children": {
+          "type": "rate",
+          "label": "体验评分",
+          "max": 5,
+          "defaultValue": 3,
+          "changeAction": "recordControl"
+        }
+      },
+      {
+        "type": "card",
+        "title": "上传选择",
+        "children": {
+          "type": "upload",
+          "label": "选择附件",
+          "accept": "image/*,.pdf,.txt",
+          "multiple": true,
+          "changeAction": "recordControl"
+        }
+      }
+    ]
+  }
+}

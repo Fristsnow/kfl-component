@@ -1,0 +1,116 @@
+{
+  "id": "tasks",
+  "label": "任务管理",
+  "content": {
+    "type": "group",
+    "children": [
+      {
+        "type": "text",
+        "text": "任务统计",
+        "bind": "summary"
+      },
+      {
+        "type": "group",
+        "layout": "inline",
+        "children": [
+          {
+            "type": "button",
+            "label": "新增任务",
+            "action": "addTask"
+          },
+          {
+            "type": "button",
+            "label": "全部完成",
+            "action": "confirmAll",
+            "disabledFrom": "allDone"
+          },
+          {
+            "action": "toggleNotes",
+            "label": "切换说明",
+            "type": "button"
+          }
+        ]
+      },
+      {
+        "showFrom": "notesOpen",
+        "children": {
+          "type": "text",
+          "text": "表格使用本地 mock。试试滚动、状态筛选或选择当前页。"
+        },
+        "effect": "collapse",
+        "duration": 240,
+        "type": "transition"
+      },
+      {
+        "type": "table",
+        "caption": "任务列表",
+        "rowsFrom": "tasks",
+        "rowKey": "id",
+        "pageSize": 100,
+        "columns": [
+          {
+            "key": "title",
+            "title": "任务",
+            "sortable": true,
+            "fixed": "left",
+            "width": "240px"
+          },
+          {
+            "key": "owner",
+            "title": "负责人",
+            "sortable": true
+          },
+          {
+            "key": "done",
+            "title": "状态",
+            "sortable": true,
+            "filters": [
+              {
+                "value": "true",
+                "label": "已完成"
+              },
+              {
+                "value": "false",
+                "label": "待处理"
+              }
+            ]
+          }
+        ],
+        "cellSlot": "taskCell",
+        "actions": [
+          {
+            "id": "edit",
+            "label": "编辑",
+            "variant": "primary",
+            "action": "editTask"
+          },
+          {
+            "id": "complete",
+            "label": "标记完成",
+            "action": "completeTask"
+          }
+        ],
+        "height": 368,
+        "fixedHeader": true,
+        "virtual": {
+          "rowHeight": 48,
+          "overscan": 4
+        },
+        "selectable": true,
+        "selectionAction": "setSelection",
+        "scrollWidth": 740,
+        "className": "workspace-table"
+      },
+      {
+        "bind": "selection",
+        "text": "已选择 0 行",
+        "type": "text"
+      },
+      {
+        "type": "text",
+        "text": "",
+        "bind": "status"
+      }
+    ]
+  }
+}

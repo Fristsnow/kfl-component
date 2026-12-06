@@ -1,0 +1,74 @@
+{
+  "id": "gallery",
+  "label": "图文瀑布流",
+  "content": {
+    "type": "waterfall",
+    "minColumnWidth": 210,
+    "gap": 16,
+    "children": [
+      {
+        "type": "group",
+        "key": "local",
+        "children": [
+          {
+            "type": "image",
+            "src": "/vite.svg",
+            "alt": "图片加载",
+            "width": 200,
+            "height": 94,
+            "fit": "contain"
+          },
+          {
+            "type": "text",
+            "text": "使用测试项目的本地图标。"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "key": "fallback",
+        "children": [
+          {
+            "type": "image",
+            "src": "/missing-cover.png",
+            "fallbackSrc": "/vite.svg",
+            "alt": "备用图片",
+            "width": 200,
+            "height": 145,
+            "fit": "contain"
+          },
+          {
+            "type": "text",
+            "text": "原图失效时显示备用图。"
+          }
+        ]
+      },
+      {
+        "type": "slot",
+        "name": "galleryNote",
+        "fallback": "卡片内容也可由插槽提供。"
+      },
+      {
+        "type": "group",
+        "key": "error",
+        "children": [
+          {
+            "type": "image",
+            "src": "/missing-image.png",
+            "alt": "替代文本",
+            "width": 200,
+            "height": 74,
+            "fit": "contain"
+          },
+          {
+            "type": "text",
+            "text": "图片不可用时显示描述。"
+          }
+        ]
+      }
+    ],
+    "loadAction": "loadCards",
+    "itemSlot": "mockCard",
+    "pageSize": 5
+  }
+}

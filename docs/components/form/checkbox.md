@@ -92,3 +92,17 @@ const handleChange = (value: boolean) => {
 | --- | --- |
 | default | 自定义默认内容 |
 ```
+
+<!-- Schema component example -->
+## Schema 配置示例
+
+```json
+{
+  "type": "checkbox",
+  "label": "接收发布提醒",
+  "defaultChecked": true,
+  "changeAction": "recordControl"
+}
+```
+
+在 actions 中注册 recordControl。 [完整 Schema 字段](../dual/schema-components/checkbox)。

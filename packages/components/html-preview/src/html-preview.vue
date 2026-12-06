@@ -53,3 +53,5 @@ const scale = computed(() => {
     return value;
 });
 </script>
+
+<style lang="scss" src="@kfl-ui/theme-chalk/src/htmlPreview.scss"></style>

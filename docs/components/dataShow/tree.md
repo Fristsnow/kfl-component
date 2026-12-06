@@ -163,3 +163,31 @@ const handleCheckChange = (node: TreeNode, checked: boolean) => {
 | node-click | 节点被点击时的回调 | (node: TreeNode) |
 | node-expand | 节点被展开时的回调 | (node: TreeNode) |
 | check-change | 节点选中状态发生变化时的回调 | (node: TreeNode, checked: boolean) |
+
+<!-- Schema component example -->
+## Schema 配置示例
+
+```json
+{
+  "type": "tree",
+  "label": "目录",
+  "defaultExpanded": [
+    "root"
+  ],
+  "items": [
+    {
+      "id": "root",
+      "label": "项目",
+      "children": [
+        {
+          "id": "docs",
+          "label": "文档"
+        }
+      ]
+    }
+  ],
+  "changeAction": "selectNode"
+}
+```
+
+在 actions 中注册 selectNode。 [完整 Schema 字段](../dual/schema-components/tree)。

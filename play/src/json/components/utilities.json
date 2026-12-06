@@ -1,0 +1,203 @@
+{
+  "id": "utilities",
+  "label": "交互与工具",
+  "content": {
+    "type": "grid",
+    "minWidth": 235,
+    "children": [
+      {
+        "type": "card",
+        "title": "轮播",
+        "children": {
+          "type": "carousel",
+          "label": "项目阶段",
+          "loop": true,
+          "changeAction": "recordControl",
+          "items": [
+            {
+              "id": "plan",
+              "label": "计划",
+              "content": {
+                "type": "alert",
+                "title": "计划阶段",
+                "tone": "info"
+              }
+            },
+            {
+              "id": "check",
+              "label": "验收",
+              "content": {
+                "type": "alert",
+                "title": "验收阶段",
+                "tone": "success"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "card",
+        "title": "气泡确认",
+        "children": {
+          "type": "popconfirm",
+          "label": "提交变更",
+          "title": "确认提交这项变更？",
+          "action": "recordControl"
+        }
+      },
+      {
+        "type": "card",
+        "title": "消息",
+        "children": {
+          "type": "message",
+          "title": "草稿已保存",
+          "tone": "success",
+          "closeAction": "recordControl"
+        }
+      },
+      {
+        "type": "card",
+        "title": "通知",
+        "children": {
+          "type": "notification",
+          "title": "本地测试完成",
+          "tone": "info",
+          "content": "组件构建已完成。"
+        }
+      },
+      {
+        "type": "card",
+        "title": "独立复选框",
+        "children": {
+          "type": "checkbox",
+          "label": "接收发布提醒",
+          "defaultChecked": true,
+          "changeAction": "recordControl"
+        }
+      },
+      {
+        "type": "card",
+        "title": "图标",
+        "children": {
+          "type": "flex",
+          "children": [
+            {
+              "type": "icon",
+              "name": "check",
+              "label": "完成",
+              "size": 24
+            },
+            {
+              "type": "icon",
+              "name": "info",
+              "label": "说明",
+              "size": 24
+            }
+          ]
+        }
+      },
+      {
+        "type": "card",
+        "title": "HTML 预览",
+        "children": {
+          "type": "htmlPreview",
+          "title": "预览片段",
+          "html": "<!doctype html><html lang=\"zh-CN\"><body><p>这是在隔离容器中渲染的内容。</p></body></html>",
+          "height": 100
+        }
+      },
+      {
+        "type": "card",
+        "title": "粘性工具栏",
+        "children": {
+          "type": "scrollbar",
+          "label": "粘性布局演示",
+          "height": 100,
+          "children": {
+            "type": "group",
+            "children": [
+              {
+                "type": "affix",
+                "offset": 0,
+                "children": {
+                  "type": "alert",
+                  "title": "固定提示",
+                  "tone": "success"
+                }
+              },
+              {
+                "type": "list",
+                "label": "滚动项目",
+                "items": [
+                  {
+                    "id": "0",
+                    "title": "滚动项目 1"
+                  },
+                  {
+                    "id": "1",
+                    "title": "滚动项目 2"
+                  },
+                  {
+                    "id": "2",
+                    "title": "滚动项目 3"
+                  },
+                  {
+                    "id": "3",
+                    "title": "滚动项目 4"
+                  },
+                  {
+                    "id": "4",
+                    "title": "滚动项目 5"
+                  },
+                  {
+                    "id": "5",
+                    "title": "滚动项目 6"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "card",
+        "title": "返回顶部",
+        "children": {
+          "type": "backtop",
+          "label": "回到页面顶部"
+        }
+      },
+      {
+        "type": "card",
+        "title": "水印",
+        "children": {
+          "type": "watermark",
+          "text": "仅供测试",
+          "children": {
+            "type": "result",
+            "title": "嵌套内容",
+            "description": "水印叠加在配置内容上。"
+          }
+        }
+      },
+      {
+        "type": "card",
+        "title": "分割面板",
+        "children": {
+          "type": "splitter",
+          "label": "第一面板宽度",
+          "defaultValue": 45,
+          "first": {
+            "type": "text",
+            "text": "面板一"
+          },
+          "second": {
+            "type": "text",
+            "text": "面板二"
+          },
+          "changeAction": "recordControl"
+        }
+      }
+    ]
+  }
+}

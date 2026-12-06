@@ -170,4 +170,4 @@ ParallelTaskExecutor.run(list, l -> {
 ## 贡献 & 联系
 
 欢迎提交 issue 或 PR！
-联系邮箱：[firstsnow1119@163.com](firstsnow1119@163.com)
+联系邮箱：[firstsnow1119@163.com](mailto:firstsnow1119@163.com)

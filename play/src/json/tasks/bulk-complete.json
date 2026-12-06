@@ -1,0 +1,13 @@
+{
+  "type": "overlay",
+  "title": "全部完成",
+  "openFrom": "confirmOpen",
+  "changeAction": "setConfirmOpen",
+  "children": "将任务列表中的所有任务标记为已完成？",
+  "footer": {
+    "type": "asyncButton",
+    "label": "确认更新",
+    "action": "markAllDone",
+    "pendingText": "更新中…"
+  }
+}

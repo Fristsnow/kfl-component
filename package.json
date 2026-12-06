@@ -1,35 +1,113 @@
 {
   "name": "kfl-ui",
-  "private": false,
-  "workspaces": [
-    "packages/*"
-  ],
   "version": "1.0.3",
-  "description": "",
-  "main": "index.js",
+  "description": "Vue 3 and React UI components",
+  "main": "./dist/vue.js",
+  "module": "./dist/vue.mjs",
+  "types": "./dist/vue.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/vue.d.mts",
+        "browser": "./src/vue.browser.mjs",
+        "default": "./dist/vue.mjs"
+      },
+      "require": {
+        "types": "./dist/vue.d.ts",
+        "default": "./dist/vue.js"
+      }
+    },
+    "./vue": {
+      "import": {
+        "types": "./dist/vue.d.mts",
+        "browser": "./src/vue.browser.mjs",
+        "default": "./dist/vue.mjs"
+      },
+      "require": {
+        "types": "./dist/vue.d.ts",
+        "default": "./dist/vue.js"
+      }
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/react.d.mts",
+        "browser": "./src/react.browser.mjs",
+        "default": "./dist/react.mjs"
+      },
+      "require": {
+        "types": "./dist/react.d.ts",
+        "default": "./dist/react.js"
+      }
+    },
+    "./styles.css": "./src/styles.css",
+    "./styles.scss": "./src/styles.scss",
+    "./vue/unstyled": {
+      "import": {
+        "types": "./dist/vue.d.mts",
+        "default": "./dist/vue.mjs"
+      },
+      "require": {
+        "types": "./dist/vue.d.ts",
+        "default": "./dist/vue.js"
+      }
+    },
+    "./react/unstyled": {
+      "import": {
+        "types": "./dist/react.d.mts",
+        "default": "./dist/react.mjs"
+      },
+      "require": {
+        "types": "./dist/react.d.ts",
+        "default": "./dist/react.js"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "src/styles.css",
+    "src/styles.scss",
+    "src/vue.browser.mjs",
+    "src/react.browser.mjs"
+  ],
   "scripts": {
     "dev": "pnpm -C play dev",
     "devC": "pnpm -C docs dev",
-    "build": "pnpm -r run build",
-    "publish": "pnpm -r publish --access public"
+    "build": "pnpm build:components && pnpm -r run build",
+    "build:components": "pnpm build:styles && tsup",
+    "publish": "pnpm -r publish --access public",
+    "build:styles": "sass --no-source-map src/styles.scss src/styles.css"
   },
-  "keywords": [
-    "vue3",
-    "ui",
-    "components"
-  ],
-  "author": "KFirstsnowLucky <https://github.com/Fristsnow>",
   "license": "ISC",
   "packageManager": "pnpm@10.6.2",
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "vue": "^3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
   "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
     "sass": "^1.86.3",
     "tsup": "^8.5.0",
     "typescript": "^5.8.3",
-    "vue": "^3.5.13"
-  },
-  "dependencies": {
+    "vue": "^3.5.13",
     "@kfl-ui/components": "workspace:^1.0.3",
     "@kfl-ui/theme-chalk": "workspace:^1.0.3",
     "@kfl-ui/utils": "workspace:^1.0.3"
-  }
+  },
+  "author": "KFirstsnowLucky <https://github.com/Fristsnow>",
+  "keywords": [
+    "vue3",
+    "react",
+    "ui",
+    "components"
+  ]
 }

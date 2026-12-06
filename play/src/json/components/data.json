@@ -1,0 +1,217 @@
+{
+  "id": "data",
+  "label": "结构化数据",
+  "content": {
+    "type": "grid",
+    "minWidth": 235,
+    "gap": 16,
+    "children": [
+      {
+        "type": "card",
+        "title": "树形导航",
+        "children": {
+          "type": "tree",
+          "label": "项目树",
+          "items": [
+            {
+              "id": "product",
+              "label": "产品",
+              "children": [
+                {
+                  "id": "design",
+                  "label": "设计"
+                },
+                {
+                  "id": "research",
+                  "label": "调研"
+                }
+              ]
+            },
+            {
+              "id": "engineering",
+              "label": "研发",
+              "children": [
+                {
+                  "id": "frontend",
+                  "label": "前端"
+                },
+                {
+                  "id": "backend",
+                  "label": "后端"
+                }
+              ]
+            }
+          ],
+          "defaultExpanded": [
+            "product"
+          ],
+          "changeAction": "recordControl"
+        }
+      },
+      {
+        "type": "card",
+        "title": "树选择",
+        "children": {
+          "type": "treeSelect",
+          "label": "选择分支",
+          "items": [
+            {
+              "id": "product",
+              "label": "产品",
+              "children": [
+                {
+                  "id": "design",
+                  "label": "设计"
+                },
+                {
+                  "id": "research",
+                  "label": "调研"
+                }
+              ]
+            },
+            {
+              "id": "engineering",
+              "label": "研发",
+              "children": [
+                {
+                  "id": "frontend",
+                  "label": "前端"
+                },
+                {
+                  "id": "backend",
+                  "label": "后端"
+                }
+              ]
+            }
+          ],
+          "changeAction": "recordControl"
+        }
+      },
+      {
+        "type": "card",
+        "title": "级联选择",
+        "children": {
+          "type": "cascader",
+          "label": "选择小组",
+          "items": [
+            {
+              "id": "product",
+              "label": "产品",
+              "children": [
+                {
+                  "id": "design",
+                  "label": "设计"
+                },
+                {
+                  "id": "research",
+                  "label": "调研"
+                }
+              ]
+            },
+            {
+              "id": "engineering",
+              "label": "研发",
+              "children": [
+                {
+                  "id": "frontend",
+                  "label": "前端"
+                },
+                {
+                  "id": "backend",
+                  "label": "后端"
+                }
+              ]
+            }
+          ],
+          "changeAction": "recordControl"
+        }
+      },
+      {
+        "type": "card",
+        "title": "描述列表",
+        "children": {
+          "type": "descriptions",
+          "label": "项目数据",
+          "columns": 2,
+          "items": [
+            {
+              "label": "环境",
+              "content": "本地开发"
+            },
+            {
+              "label": "数据来源",
+              "content": {
+                "type": "tag",
+                "label": "Mock",
+                "tone": "info"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "card",
+        "title": "内容列表",
+        "children": {
+          "type": "list",
+          "label": "变更记录",
+          "items": [
+            {
+              "id": "a",
+              "title": "更新组件",
+              "description": "通过 JSON 增加输入控件。"
+            },
+            {
+              "id": "b",
+              "title": "验证体验",
+              "description": "覆盖键盘及鼠标操作。"
+            }
+          ]
+        }
+      },
+      {
+        "type": "card",
+        "title": "下拉菜单",
+        "children": {
+          "type": "dropdown",
+          "label": "数据操作",
+          "items": [
+            {
+              "id": "preview",
+              "label": "预览"
+            },
+            {
+              "id": "archive",
+              "label": "归档"
+            }
+          ],
+          "action": "recordControl"
+        }
+      },
+      {
+        "type": "card",
+        "title": "页内锚点",
+        "children": {
+          "type": "anchor",
+          "items": [
+            {
+              "id": "component-calendar",
+              "label": "跳到日历"
+            }
+          ]
+        }
+      },
+      {
+        "type": "card",
+        "title": "月历",
+        "children": {
+          "type": "calendar",
+          "anchorId": "component-calendar",
+          "label": "交付日期",
+          "defaultValue": "2026-11-30",
+          "changeAction": "recordControl"
+        }
+      }
+    ]
+  }
+}

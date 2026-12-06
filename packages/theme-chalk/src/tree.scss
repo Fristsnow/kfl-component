@@ -16,11 +16,13 @@
   &__content {
     display: flex;
     align-items: center;
-    height: 26px;
+    min-height: 28px;
+    padding-inline: 6px;
+    border-radius: var(--kfl-theme-radius, 3px);
     cursor: pointer;
     
     &:hover {
-      background-color: var(--kfl-fill-color-light);
+      background-color: var(--kfl-fill-color-light, rgb(0 0 0 / .04));
     }
   }
   
