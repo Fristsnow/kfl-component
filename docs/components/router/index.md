@@ -4,9 +4,46 @@ Vue 3 和 React 可以共用一份 `routes.json`。路由工具从 Vite 的组�
 
 ## 自动识别页面
 
-在 `/src/views` 下创建 `index.vue`（Vue）或 `index.tsx` / `index.jsx`（React），就能生成对应目录的路由。例如，`views/index.vue` 对应 `/`，`views/reports/index.vue` 对应 `/reports`。React 也支持加入组件 glob 的 `index.ts` 和 `index.js`。自动发现的页面默认是顶层路由，在 JSON 中使用 `children` 配置嵌套。
+在 `/src/views` 下创建 `index.vue`（Vue）或 `index.tsx` / `index.jsx`（React），路由工具会按目录层级生成路由树。React 也支持加入组件 glob 的 `index.ts` 和 `index.js`。
+
+```text
+src/views/
+└── tools/
+    ├── index.vue
+    └── reports/
+        └── summary/
+            └── index.vue
+```
+
+这个结构会生成 `/tools` 和 `/tools/reports/summary` 两个页面。中间的 `reports` 会自动成为分组。访问 `/tools` 时渲染工具页，访问汇总页时直接渲染汇总组件。子目录的页面布局可以在 JSON 中使用 `children` 显式指定，布局组件再提供 Vue 的 `<RouterView />` 或 React 的 `<Outlet />`。
 
 只使用默认路径的页面，只需创建组件。需要自定义标题、图标或权限标记的页面，可以在 JSON 的 `meta` 中设置 `title`、`icon` 或 `requiresAuth`。应用的导航守卫或权限逻辑可以读取这些元信息。
+
+## 从路由树生成多级菜单
+
+将 `resolveRoutes` 生成的树传给 `createRouteMenu`，返回值可以直接作为 Schema 菜单的 `items`。
+
+```ts
+import { createRouteMenu, resolveRoutes } from '@kfl-ui/utils/router'
+import config from './routes.json'
+
+const components = import.meta.glob('/src/views/**/*.vue')
+const items = createRouteMenu(resolveRoutes('vue', { config, components }))
+```
+
+React 项目使用 `react` 作为第一个参数，并传入 React 页面组件的 glob。上面的目录会生成「tools → reports → summary」，工具页在「tools → 概览」。叶子项的 `id` 是应用内路径，可以在菜单的 `changeAction` 中传给路由，在 `selected` 中传入当前路径。可以用 `meta.title` 配置分组或页面名称，用 `meta.hideInMenu: true` 隐藏菜单项。含动态参数的路由需要由应用填入具体值后导航。
+
+标题等元信息可用平铺的 JSON 条目覆盖，目录层级由自动发现保留。
+
+```json
+{
+  "routes": [
+    { "path": "/tools", "meta": { "title": "工具" } },
+    { "path": "/tools/reports", "meta": { "title": "报表" } },
+    { "path": "/tools/reports/summary", "meta": { "title": "汇总" } }
+  ]
+}
+```
 
 ## 配置 routes.json
 
@@ -41,7 +78,7 @@ Vue 3 和 React 可以共用一份 `routes.json`。路由工具从 Vite 的组�
 | `path` | 顶层路径以 `/` 开头。子路径相对于父级，支持 `:id` 参数，空字符串表示默认子页。 |
 | `name` | 自定义路由名称。Vue 可用于命名导航，React 可从 `handle.name` 读取。 |
 | `component` | 组件 glob 中的文件键。可填写字符串，或用 `vue`、`react` 分别指定实现。省略时使用已发现的组件，填 `null` 可清除。 |
-| `from` | 按自动发现的原路径复用页面，并注册到当前配置的路径。 |
+| `from` | 将自动发现的页面注册到新路径。移动子目录页面时，该目录下自动发现的子页一同迁移。 |
 | `meta` | 路由元信息，例如页面标题和权限标记。 |
 | `redirect` | 站内目标路径。父路由的重定向只在直接访问父路径时触发。 |
 | `children` | 嵌套子路由。Vue 父组件放置 `<RouterView />`，React 父组件放置 `<Outlet />`。 |
