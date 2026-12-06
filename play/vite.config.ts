@@ -16,6 +16,7 @@ export default defineConfig({
   plugins: [vue(), DefineOptions()],
   resolve: {
     alias: { '@kfl-ui/utils': fileURLToPath(new URL('../packages/utils', import.meta.url)) },
+    dedupe: ['vue', 'vue-router'],
   },
   server: {
     host: '0.0.0.0'

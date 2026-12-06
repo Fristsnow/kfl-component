@@ -9,6 +9,8 @@
         { "path": "tools", "meta": { "title": "工具" } }
       ]
     },
-    { "path": "/hhh", "meta": { "title": "工具" } }
+    { "path": "/hhh", "meta": { "title": "工具", "hideInMenu": true } },
+    { "path": "/tools/reports", "meta": { "title": "报表" } },
+    { "path": "/tools/reports/summary", "meta": { "title": "汇总" } }
   ]
 }
