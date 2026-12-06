@@ -49,6 +49,21 @@ Vue 3 和 React 可以共用一份 `routes.json`。路由工具从 Vite 的组�
 
 要覆盖同一路径下的自动路由，直接在 JSON 中写 `path` 即可。没有在 JSON 中配置的页面继续自动注册。父级可以用 `redirect` 跳转到其他路由，也可以用 `path: ""` 的子路由渲染默认页，两种写法择其一。
 
+### 调整自动路由的路径
+
+`from` 指向自动发现的原路径。将 `/reports` 移到 `/analytics` 后，可以在 JSON 中为原路径加一条重定向，保留已有链接。下面的 `component: null` 用于清除 `/reports` 自动匹配到的组件，使它成为纯重定向路由。
+
+```json
+{
+  "routes": [
+    { "path": "/analytics", "from": "/reports", "meta": { "title": "数据分析" } },
+    { "path": "/reports", "component": null, "redirect": "/analytics" }
+  ]
+}
+```
+
+如果两个地址都要渲染同一个页面，可以在新地址上使用 `component` 指定对应文件，原地址继续由自动发现注册。只想隐藏某个自动路由时，给原路径配置 `enabled: false`。
+
 ## 安装路由工具
 
 路由工具属于 `@kfl-ui/utils`。要使用本仓库中的版本，在仓库根目录构建并打包。
@@ -106,6 +121,14 @@ React 页面文件通过 `export default` 导出页面组件。布局组件用 `
 2. 将 `createRouterFromGlobs(pages, components, base)` 替换为 `createVueRouter({ config, components, base })`。入口只导入 JSON 和组件 glob。如果 JSON 指定了组件文件，确认它在组件 glob 的范围内。
 3. 删除业务目录中的路由配置文件和对应的 glob。原来通过文件名规则注册的页面继续自动发现。
 
-## 部署路径与自定义目录
+## 路由入口参数
 
-两个创建函数都接受 `base` 作为部署路径前缀。可用 `viewsDir` 指定自动扫描的目录，并同步调整 glob。只想注册显式列在 JSON 中的路径时，可以传入 `discoverIndex: false`，并为页面填写 `component`。需要将路由接入已有的 history 或测试环境时，可使用 `createVueRoutes` 或 `createReactRoutes` 获取对应框架的路由记录。
+| 参数 | 用法 |
+| --- | --- |
+| `config` | `routes.json` 导入的对象。省略时只注册自动发现的页面。 |
+| `components` | 组件文件路径到加载函数的映射，例如 Vite 默认模式下的 `import.meta.glob` 返回值。显式填写的 `component` 必须与映射中的文件键一致。 |
+| `viewsDir` | 自动发现的目录前缀，默认 `/src/views`，修改后需同步调整 glob。显式配置的组件也可以放在该目录以外，只要组件映射包含它。 |
+| `discoverIndex` | 默认自动发现页面。传入 `false` 时，只注册 JSON 中列出的路由，并通过 `component` 指定需要渲染的页面。 |
+| `base` | 浏览器路由的部署路径前缀，默认 `/`。部署在 `/app/` 时，可将创建函数的 `base` 设为 `/app/`，JSON 中仍填写应用内路径。 |
+
+已有路由实例配置或需要使用内存 history 时，可以用 `createVueRoutes` 或 `createReactRoutes` 生成对应框架的路由记录，再交给框架的路由创建函数。
