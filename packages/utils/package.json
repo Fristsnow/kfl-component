@@ -33,7 +33,8 @@
   },
   "files": ["dist"],
   "scripts": {
-    "build": "tsup"
+    "build": "tsup",
+    "test": "pnpm run build && node --test test/router.test.mjs"
   },
   "keywords": [
     "vue",
