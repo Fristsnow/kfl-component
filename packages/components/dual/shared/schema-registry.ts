@@ -1,4 +1,6 @@
 import type { NativeRuntime } from './native'
+import { renderMedia } from '../media'
+import type { MediaConfig } from '../media'
 import { renderTypography } from '../typography'
 import type { TypographyConfig } from '../typography'
 import { renderLink } from '../link'
@@ -144,6 +146,7 @@ export type NativeNode = AvatarGroupConfig | ButtonGroupConfig | SpaceConfig | T
   | EmptyConfig
   | ResultConfig
   | ProgressConfig
+  | MediaConfig
   | SpinnerConfig
   | SkeletonConfig
   | StatisticConfig
@@ -210,6 +213,7 @@ const renderers = {
   empty: renderEmpty,
   result: renderResult,
   progress: renderProgress,
+  media: renderMedia,
   spinner: renderSpinner,
   skeleton: renderSkeleton,
   statistic: renderStatistic,
