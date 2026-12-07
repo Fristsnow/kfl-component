@@ -4,7 +4,7 @@ export type Tone = 'neutral' | 'info' | 'success' | 'warning' | 'danger'
 
 export interface Option { value: string; label: string; disabled?: boolean }
 
-export interface TreeItem { id: string; label: string; disabled?: boolean; children?: readonly TreeItem[] }
+export interface TreeItem { id: string; label: string; disabled?: boolean; icon?: string; children?: readonly TreeItem[] }
 
 export interface SchemaNodeBase<T extends string> { type: T; key?: string; className?: string }
 export interface NativeSchemaNodeBase<T extends string> extends SchemaNodeBase<T> { anchorId?: string; propsFrom?: Readonly<Record<string, string>> }

@@ -30,6 +30,7 @@ export function renderMenu<N>(node: MenuConfig, runtime: NativeRuntime<N>): N {
       if (!item.children?.length) {
         return el('li', { key: item.id }, button(item.label, {
           class: 'kfl-ui-menu-item',
+          'data-menu-icon': item.icon,
           disabled,
           'aria-pressed': selected === item.id,
           onClick: () => change(node.changeAction, item.id, node.selected !== undefined),
@@ -42,6 +43,7 @@ export function renderMenu<N>(node: MenuConfig, runtime: NativeRuntime<N>): N {
         el('details', { class: 'kfl-ui-menu-branch', name: group, open: open || undefined },
           text('summary', item.label, {
             class: 'kfl-ui-menu-item',
+            'data-menu-icon': item.icon,
             'data-active': active ? 'true' : undefined,
             'aria-disabled': disabled || undefined,
             tabindex: disabled ? -1 : undefined,
